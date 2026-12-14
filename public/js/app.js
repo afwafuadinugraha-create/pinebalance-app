@@ -573,18 +573,18 @@ function onAnalyticsPGChange() {
 
     const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
     const selectedStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
-    const selectedLocationStatus = document.getElementById('rankingLocationStatusSelection')?.value || '';
+    const selectedLocationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
     renderPGSummaryTable(selectedPG, selectedStatus, selectedLocationStatus);
     renderPGMonthlyIrrigationTable(selectedPG, selectedStatus);
 }
 
-function onLocationStatusFilterChange() {
+function onAnalyticsLocationStatusChange() {
     const selection = document.getElementById('monthlyZonePgSelection');
     if (!selection || !selection.value) return;
 
     const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
     const selectedDailyStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
-    const selectedLocationStatus = document.getElementById('rankingLocationStatusSelection')?.value || '';
+    const selectedLocationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
     renderPGSummaryTable(selectedPG, selectedDailyStatus, selectedLocationStatus);
 }
 

@@ -264,7 +264,7 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
 
         $dashboard = $this->get('/')
             ->assertOk()
-            ->assertSee('rankingLocationStatusSelection')
+            ->assertSee('analyticsLocationStatusSelection')
             ->assertSee('NSFC')
             ->assertSee('NSSC');
 

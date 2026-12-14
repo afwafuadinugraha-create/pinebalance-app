@@ -726,6 +726,13 @@
                                 @endif
                             </select>
                         </label>
+                        <label for="analyticsLocationStatusSelection">Status lokasi
+                            <select id="analyticsLocationStatusSelection" aria-label="Filter status lokasi ranking" onchange="onAnalyticsLocationStatusChange()">
+                                <option value="" selected>Semua status</option>
+                                <option value="NSFC">NSFC</option>
+                                <option value="NSSC">NSSC</option>
+                            </select>
+                        </label>
                     </div>
                 </div>
             </section>
@@ -782,16 +789,7 @@
             <section class="card">
                 <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                     <h3 style="color: #0f172a;"><i class="fa-solid fa-ranking-star" style="color: #eab308;"></i> Location Water Health Ranking</h3>
-                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                        <label for="rankingLocationStatusSelection" style="font-size: 13px; font-weight: 700; color: #475569;">Status Lokasi
-                            <select id="rankingLocationStatusSelection" aria-label="Filter status lokasi ranking" onchange="onLocationStatusFilterChange()">
-                                <option value="">Semua status</option>
-                                <option value="NSFC">NSFC</option>
-                                <option value="NSSC">NSSC</option>
-                            </select>
-                        </label>
-                        <span id="summaryPgBadge" style="font-weight: 700; color: #0284c7; font-size: 13px;">-</span>
-                    </div>
+                    <span id="summaryPgBadge" style="font-weight: 700; color: #0284c7; font-size: 13px;">-</span>
                 </div>
                 <div class="table-container summary-list-scroll" role="region" aria-label="Location Water Health Ranking" tabindex="0">
                     <table>
