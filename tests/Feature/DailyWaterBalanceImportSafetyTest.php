@@ -149,6 +149,46 @@ class DailyWaterBalanceImportSafetyTest extends TestCase
         ]);
     }
 
+    public function test_water_balance_uses_rainfall_as_only_water_input_while_still_recording_irrigation(): void
+    {
+        $importer = new WaterBalanceImport;
+        $importer->collection(new Collection([
+            new Collection([
+                'pg' => '01',
+                'lokasi' => 'A',
+                'tanggal' => '2026-09-01',
+                'rainfall_mm' => 12,
+                'irigasi_mm' => 40,
+                'evapotranspirasi_mm' => 25,
+            ]),
+            new Collection([
+                'pg' => '01',
+                'lokasi' => 'A',
+                'tanggal' => '2026-09-02',
+                'rainfall_mm' => 0,
+                'irigasi_mm' => 40,
+                'evapotranspirasi_mm' => 10,
+            ]),
+        ]));
+
+        $this->assertDatabaseHas('daily_water_balances', [
+            'pg' => '01',
+            'lokasi' => 'A',
+            'tanggal' => '2026-09-01',
+            'irigasi_mm' => '40.00',
+            'irigasi_efektif_mm' => '40.00',
+            'water_balance_mm' => '92.00',
+        ]);
+        $this->assertDatabaseHas('daily_water_balances', [
+            'pg' => '01',
+            'lokasi' => 'A',
+            'tanggal' => '2026-09-02',
+            'irigasi_mm' => '40.00',
+            'irigasi_efektif_mm' => '40.00',
+            'water_balance_mm' => '82.00',
+        ]);
+    }
+
     public function test_import_saves_location_status_and_preserves_it_when_later_file_omits_it(): void
     {
         $importer = new WaterBalanceImport;
