@@ -1,0 +1,5 @@
+pg,lokasi,status_lokasi,tanggal,rainfall_mm,luas_siram_rencana_ha,luas_siram_real_ha,irigasi_mm,evapotranspirasi_mm,status_harian,status_keterangan
+PG-01,Lokasi A,NSFC,2026-09-01,12.5,10,8,40,25,,
+PG-01,Lokasi A,NSFC,2026-09-02,0,10,8,36,28,P1,Menunggu jadwal irigasi
+PG-01,Lokasi B,NSSC,2026-09-01,15,9,7,42,24,Bongkar,Pembongkaran lahan
+PG-02,Lokasi C,SF,2026-09-01,18,12,11,38,26,P2,
