@@ -155,6 +155,8 @@
         .monthly-zone-details-table tbody tr:hover { background: #f8fafc; }
         #tab-summary .table-container table th,
         #tab-summary .table-container table td { text-align: center !important; }
+        .summary-list-scroll { max-height: 360px; overflow: auto; }
+        .summary-list-scroll thead th { position: sticky; top: 0; z-index: 1; }
         .monthly-zone-meta-badge { color: #0284c7; font-size: 12px; font-weight: 700; }
 
         .monthly-zone-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -678,12 +680,13 @@
                                 <th>Evapotranspirasi (mm/day)</th>
                                 <th>Water Balance (mm)</th>
                                 <th>Water Status</th>
+                                <th>Status Lokasi</th>
                                 <th>Priority / Status</th>
                             </tr>
                         </thead>
                         <tbody id="excelTableBody">
                             <tr>
-                                        <td colspan="9">
+                                        <td colspan="10">
                                     <div class="empty-state-box">
                                         <i class="fa-solid fa-folder-open"></i>
                                         <p>Select a location using the filter.</p>
@@ -781,7 +784,7 @@
                     <h3 style="color: #0f172a;"><i class="fa-solid fa-ranking-star" style="color: #eab308;"></i> Location Water Health Ranking</h3>
                     <span id="summaryPgBadge" style="font-weight: 700; color: #0284c7; font-size: 13px;">-</span>
                 </div>
-                <div class="table-container">
+                <div class="table-container summary-list-scroll" role="region" aria-label="Location Water Health Ranking" tabindex="0">
                     <table>
                         <thead>
                             <tr>
@@ -825,7 +828,7 @@
                 <div class="card-header">
                     <h3 style="color: #0f172a;"><i class="fa-solid fa-droplet" style="color: #0284c7;"></i> Monthly Irrigation Frequency</h3>
                 </div>
-                <div class="table-container">
+                <div class="table-container summary-list-scroll" role="region" aria-label="Monthly Irrigation Frequency" tabindex="0">
                     <table>
                         <thead>
                             <tr id="irrigationMonthlyHeader">
@@ -916,6 +919,12 @@
                 });
 
                 const responseText = await response.text();
+                if (response.status === 504) {
+                    throw new Error(
+                        'Server kehabisan waktu saat memproses file (HTTP 504). Sebagian data mungkin sudah tersimpan. Periksa data dan log server sebelum mengunggah ulang; coba file yang lebih kecil.'
+                    );
+                }
+
                 let result;
 
                 try {

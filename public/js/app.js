@@ -454,6 +454,8 @@ function renderRawDataTable(rows) {
         const dailyStatus = r.status_harian || '-';
         const displayDailyStatus = dailyStatus.toLowerCase() === 'bongkar' ? 'Dismantled' : dailyStatus;
         const dailyStatusColor = dailyStatus.toLowerCase() === 'bongkar' ? '#b45309' : '#be123c';
+        const locationStatus = r.status_lokasi || '-';
+        const locationStatusColor = locationStatus === '-' ? '#94a3b8' : '#0369a1';
         tr.innerHTML = `
             <td>${formatDateCustom(r.tanggal)}</td>
             <td>${r.wilayah || '-'}</td>
@@ -463,6 +465,7 @@ function renderRawDataTable(rows) {
             <td>${parseFloat(r.evapotranspirasi_mm).toFixed(2)}</td>
             <td style="font-weight:700; color: #0f172a;">${parseFloat(r.water_balance_mm).toFixed(2)}</td>
             <td><span style="background:${badgeColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${r.status_zone}</span></td>
+            <td><span style="background:${locationStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${locationStatus}</span></td>
             <td><span style="background:${dailyStatus === '-' ? '#cbd5e1' : dailyStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${displayDailyStatus}</span>${r.status_keterangan ? `<br><small style="color:#64748b;">${r.status_keterangan}</small>` : ''}</td>
         `;
         tbody.appendChild(tr);
