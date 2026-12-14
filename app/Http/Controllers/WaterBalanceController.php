@@ -75,6 +75,10 @@ class WaterBalanceController extends Controller
             $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
         }
 
+        if ($request->filled('status_lokasi')) {
+            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
+        }
+
         $summary = $query
             ->select(
                 'pg',

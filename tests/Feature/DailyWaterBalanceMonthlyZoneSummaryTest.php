@@ -244,7 +244,7 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
             ->assertJsonPath('rows.0.luas_tanaman_ha', 12);
     }
 
-    public function test_location_status_is_available_in_daily_data_and_dashboard_but_not_in_analytics(): void
+    public function test_location_status_filter_is_available_in_ranking_and_dashboard(): void
     {
         foreach ([
             ['tanggal' => '2026-08-01', 'status_lokasi' => 'NSFC', 'zone' => 'At WP'],
@@ -264,11 +264,9 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
 
         $dashboard = $this->get('/')
             ->assertOk()
-            ->assertSee('Status Lokasi');
-        $summaryStart = strpos($dashboard->getContent(), '<!-- TAB 3: SUMMARY & ANALYTICS -->');
-
-        $this->assertNotFalse($summaryStart);
-        $this->assertStringNotContainsString('Status Lokasi', substr($dashboard->getContent(), $summaryStart));
+            ->assertSee('rankingLocationStatusSelection')
+            ->assertSee('NSFC')
+            ->assertSee('NSSC');
 
         $this->getJson('/api/water-balance-data?pg=01&lokasi=A')
             ->assertOk()
@@ -286,8 +284,9 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
         $this->getJson('/api/pg-summary?pg=01&status_lokasi=NSSC')
             ->assertOk()
             ->assertJsonCount(1)
+            ->assertJsonPath('0.total_hari', 1)
             ->assertJsonPath('0.count_fc', 1)
-            ->assertJsonPath('0.count_wp', 1)
+            ->assertJsonPath('0.count_wp', 0)
             ->assertJsonMissingPath('0.status_lokasi');
 
         $this->getJson('/api/monthly-zone-details?month=2026-08&zone=At%20FC&pg=01&status_lokasi=NSSC')

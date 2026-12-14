@@ -472,7 +472,7 @@ function renderRawDataTable(rows) {
     });
 }
 
-function renderPGSummaryTable(pg, status = '') {
+function renderPGSummaryTable(pg, status = '', locationStatus = '') {
     const isAllPG = !pg || pg.toLowerCase() === 'all';
     const cleanPG = isAllPG ? 'ALL PG' : pg.toString().replace(/^pg\s*/gi, '').trim();
     const summaryPgBadge = document.getElementById('summaryPgBadge');
@@ -480,9 +480,16 @@ function renderPGSummaryTable(pg, status = '') {
 
     const params = new URLSearchParams({ pg: isAllPG ? 'all' : pg });
     if (status) params.set('status_harian', status);
-    fetch(`/api/pg-summary?${params}`)
-        .then(response => response.json())
-        .then(summaryList => {
+    const chartParams = new URLSearchParams(params);
+    if (locationStatus) params.set('status_lokasi', locationStatus);
+
+    Promise.all([
+        fetch(`/api/pg-summary?${params}`).then(response => response.json()),
+        locationStatus
+            ? fetch(`/api/pg-summary?${chartParams}`).then(response => response.json())
+            : Promise.resolve(null),
+    ])
+        .then(([summaryList, chartSummaryList]) => {
             const summaryTbody = document.getElementById('summaryTableBody');
             if (!summaryTbody) return;
             summaryTbody.innerHTML = '';
@@ -515,7 +522,7 @@ function renderPGSummaryTable(pg, status = '') {
                 summaryTbody.appendChild(tr);
             });
 
-            renderCompareBarChart(summaryList, cleanPG, isAllPG);
+            renderCompareBarChart(chartSummaryList || summaryList, cleanPG, isAllPG);
         })
         .catch(err => console.error('Error fetching summary:', err));
 }
@@ -566,8 +573,19 @@ function onAnalyticsPGChange() {
 
     const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
     const selectedStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
-    renderPGSummaryTable(selectedPG, selectedStatus);
+    const selectedLocationStatus = document.getElementById('rankingLocationStatusSelection')?.value || '';
+    renderPGSummaryTable(selectedPG, selectedStatus, selectedLocationStatus);
     renderPGMonthlyIrrigationTable(selectedPG, selectedStatus);
+}
+
+function onLocationStatusFilterChange() {
+    const selection = document.getElementById('monthlyZonePgSelection');
+    if (!selection || !selection.value) return;
+
+    const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
+    const selectedDailyStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
+    const selectedLocationStatus = document.getElementById('rankingLocationStatusSelection')?.value || '';
+    renderPGSummaryTable(selectedPG, selectedDailyStatus, selectedLocationStatus);
 }
 
 function renderMonthlyZoneView(rows, selectionValue) {
