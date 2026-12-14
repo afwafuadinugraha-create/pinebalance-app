@@ -727,7 +727,7 @@
                             </select>
                         </label>
                         <label for="analyticsLocationStatusSelection">Status lokasi
-                            <select id="analyticsLocationStatusSelection" aria-label="Filter status lokasi ranking" onchange="onAnalyticsLocationStatusChange()">
+                            <select id="analyticsLocationStatusSelection" aria-label="Filter status lokasi untuk semua ringkasan" onchange="onAnalyticsLocationStatusChange()">
                                 <option value="" selected>Semua status</option>
                                 <option value="NSFC">NSFC</option>
                                 <option value="NSSC">NSSC</option>

@@ -113,6 +113,10 @@ class WaterBalanceController extends Controller
             $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
         }
 
+        if ($request->filled('status_lokasi')) {
+            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
+        }
+
         $latestAreaDates = (clone $query)
             ->select(
                 'pg',
@@ -232,6 +236,7 @@ class WaterBalanceController extends Controller
             'zone' => ['required', 'in:At WP,MAD 50% - WP,FC - MAD 50%,At FC'],
             'pg' => ['nullable', 'string'],
             'status_harian' => ['nullable', 'string'],
+            'status_lokasi' => ['nullable', 'string'],
         ]);
 
         $monthExpression = match (DB::connection()->getDriverName()) {
@@ -257,6 +262,10 @@ class WaterBalanceController extends Controller
 
         if (! empty($validated['status_harian'])) {
             $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $validated['status_harian']))]);
+        }
+
+        if (! empty($validated['status_lokasi'])) {
+            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $validated['status_lokasi']))]);
         }
 
         $records = $query->get();
@@ -373,6 +382,10 @@ class WaterBalanceController extends Controller
 
         if ($request->filled('status_harian')) {
             $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
+        }
+
+        if ($request->filled('status_lokasi')) {
+            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
         }
 
         // Ambil seluruh data tanggal untuk mendeteksi rentang bulan secara menyeluruh (termasuk Mei)

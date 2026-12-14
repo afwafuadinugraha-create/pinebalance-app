@@ -480,16 +480,11 @@ function renderPGSummaryTable(pg, status = '', locationStatus = '') {
 
     const params = new URLSearchParams({ pg: isAllPG ? 'all' : pg });
     if (status) params.set('status_harian', status);
-    const chartParams = new URLSearchParams(params);
     if (locationStatus) params.set('status_lokasi', locationStatus);
 
-    Promise.all([
-        fetch(`/api/pg-summary?${params}`).then(response => response.json()),
-        locationStatus
-            ? fetch(`/api/pg-summary?${chartParams}`).then(response => response.json())
-            : Promise.resolve(null),
-    ])
-        .then(([summaryList, chartSummaryList]) => {
+    fetch(`/api/pg-summary?${params}`)
+        .then(response => response.json())
+        .then(summaryList => {
             const summaryTbody = document.getElementById('summaryTableBody');
             if (!summaryTbody) return;
             summaryTbody.innerHTML = '';
@@ -522,7 +517,7 @@ function renderPGSummaryTable(pg, status = '', locationStatus = '') {
                 summaryTbody.appendChild(tr);
             });
 
-            renderCompareBarChart(chartSummaryList || summaryList, cleanPG, isAllPG);
+            renderCompareBarChart(summaryList, cleanPG, isAllPG);
         })
         .catch(err => console.error('Error fetching summary:', err));
 }
@@ -534,7 +529,9 @@ function renderMonthlyZoneSummary() {
 
     const params = new URLSearchParams();
     const status = document.getElementById('monthlyZoneStatusSelection')?.value || '';
+    const locationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
     if (status) params.set('status_harian', status);
+    if (locationStatus) params.set('status_lokasi', locationStatus);
     const queryString = params.toString();
     const query = queryString ? `?${queryString}` : '';
 
@@ -575,17 +572,12 @@ function onAnalyticsPGChange() {
     const selectedStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
     const selectedLocationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
     renderPGSummaryTable(selectedPG, selectedStatus, selectedLocationStatus);
-    renderPGMonthlyIrrigationTable(selectedPG, selectedStatus);
+    renderPGMonthlyIrrigationTable(selectedPG, selectedStatus, selectedLocationStatus);
 }
 
 function onAnalyticsLocationStatusChange() {
-    const selection = document.getElementById('monthlyZonePgSelection');
-    if (!selection || !selection.value) return;
-
-    const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
-    const selectedDailyStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
-    const selectedLocationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
-    renderPGSummaryTable(selectedPG, selectedDailyStatus, selectedLocationStatus);
+    clearMonthlyZoneDetails();
+    renderMonthlyZoneSummary();
 }
 
 function renderMonthlyZoneView(rows, selectionValue) {
@@ -707,8 +699,10 @@ function loadMonthlyZoneDetails(month, zone, button) {
     const requestId = ++monthlyZoneDetailsRequestId;
     const selectedPG = selection.value === '__all__' ? 'all' : selection.value.replace(/^pg:/, '');
     const selectedStatus = document.getElementById('monthlyZoneStatusSelection')?.value || '';
+    const selectedLocationStatus = document.getElementById('analyticsLocationStatusSelection')?.value || '';
     const params = new URLSearchParams({ month, zone: zone.status, pg: selectedPG });
     if (selectedStatus) params.set('status_harian', selectedStatus);
+    if (selectedLocationStatus) params.set('status_lokasi', selectedLocationStatus);
 
     const pgLabel = selectedPG === 'all' ? 'ALL PG' : formatMonthlyZonePg(selectedPG);
     if (meta) meta.textContent = `${pgLabel} · ${formatMonthlyZoneMonth(month)} · ${zone.label}`;
@@ -807,10 +801,11 @@ function renderCompareBarChart(summaryList, cleanPG, isAllPG = false) {
     });
 }
 
-function renderPGMonthlyIrrigationTable(pg, status = '') {
+function renderPGMonthlyIrrigationTable(pg, status = '', locationStatus = '') {
     const isAllPG = !pg || pg.toLowerCase() === 'all';
     const params = new URLSearchParams({ pg: isAllPG ? 'all' : pg });
     if (status) params.set('status_harian', status);
+    if (locationStatus) params.set('status_lokasi', locationStatus);
     fetch(`/api/pg-irrigation-monthly?${params}`)
         .then(response => response.json())
         .then(res => {

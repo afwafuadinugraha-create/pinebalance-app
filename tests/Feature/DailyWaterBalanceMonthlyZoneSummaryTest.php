@@ -244,7 +244,7 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
             ->assertJsonPath('rows.0.luas_tanaman_ha', 12);
     }
 
-    public function test_location_status_filter_is_available_in_ranking_and_dashboard(): void
+    public function test_location_status_filter_applies_to_all_analytics_summaries(): void
     {
         foreach ([
             ['tanggal' => '2026-08-01', 'status_lokasi' => 'NSFC', 'zone' => 'At WP'],
@@ -261,12 +261,23 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
                 'status_zone' => $record['zone'],
             ]);
         }
+        DailyWaterBalance::create([
+            'pg' => '01',
+            'lokasi' => 'B',
+            'tanggal' => '2026-08-03',
+            'status_lokasi' => 'NSFC',
+            'luas_siram_rencana_ha' => 10,
+            'irigasi_mm' => 5,
+            'water_balance_mm' => 50,
+            'status_zone' => 'At FC',
+        ]);
 
         $dashboard = $this->get('/')
             ->assertOk()
             ->assertSee('analyticsLocationStatusSelection')
             ->assertSee('NSFC')
-            ->assertSee('NSSC');
+            ->assertSee('NSSC')
+            ->assertSee('Filter status lokasi untuk semua ringkasan');
 
         $this->getJson('/api/water-balance-data?pg=01&lokasi=A')
             ->assertOk()
@@ -291,11 +302,13 @@ class DailyWaterBalanceMonthlyZoneSummaryTest extends TestCase
 
         $this->getJson('/api/monthly-zone-details?month=2026-08&zone=At%20FC&pg=01&status_lokasi=NSSC')
             ->assertOk()
+            ->assertJsonCount(1, 'rows')
             ->assertJsonPath('rows.0.lokasi', 'A')
             ->assertJsonMissingPath('rows.0.status_lokasi');
 
         $this->getJson('/api/pg-irrigation-monthly?pg=01&status_lokasi=NSSC')
             ->assertOk()
+            ->assertJsonCount(1, 'report')
             ->assertJsonPath('report.0.lokasi', 'A')
             ->assertJsonMissingPath('report.0.status_lokasi');
     }
