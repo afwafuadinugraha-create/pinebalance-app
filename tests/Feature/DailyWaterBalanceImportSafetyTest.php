@@ -276,6 +276,34 @@ class DailyWaterBalanceImportSafetyTest extends TestCase
         $this->assertSame(0, $importer->getSummary()['skipped']);
     }
 
+    public function test_status_only_import_accepts_english_location_headers(): void
+    {
+        DailyWaterBalance::create([
+            'pg' => '3',
+            'lokasi' => '519E2',
+            'tanggal' => '2026-09-01',
+            'water_balance_mm' => 90,
+            'status_zone' => 'FC - MAD 50%',
+        ]);
+
+        $importer = new WaterBalanceImport;
+        $importer->collection(new Collection([
+            new Collection([
+                'Location' => '519E2',
+                'Status Location' => 'nsfc',
+            ]),
+        ]));
+
+        $this->assertDatabaseHas('daily_water_balances', [
+            'pg' => '3',
+            'lokasi' => '519E2',
+            'tanggal' => '2026-09-01',
+            'status_lokasi' => 'NSFC',
+        ]);
+        $this->assertSame(1, $importer->getSummary()['updated']);
+        $this->assertSame(0, $importer->getSummary()['skipped']);
+    }
+
     public function test_partial_daily_import_updates_only_matching_location_and_date_fields(): void
     {
         DailyWaterBalance::create([

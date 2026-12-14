@@ -19,7 +19,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
     private array $requiredColumns = [
         'pg' => ['pg', 'pabrik_gula'],
-        'lokasi' => ['lokasi', 'lokasi_blok', 'blok'],
+        'lokasi' => ['lokasi', 'lokasi_blok', 'blok', 'location', 'location_name', 'location_block', 'nama_lokasi'],
         'tanggal' => ['tanggal', 'date', 'tgl'],
         'rainfall_mm' => ['rainfall_mm', 'rainfall', 'curah_hujan', 'hujan_mm', 'hujan', 'rf_mm', 'rf'],
         'irigasi_mm' => ['irigasi_mm', 'irigasi', 'siram_mm', 'siram', 'irrigation_mm', 'irrigation'],
@@ -46,7 +46,11 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
         $missing = [];
         foreach ($this->requiredColumns as $column => $aliases) {
-            if (! $this->hasMatchingHeader($headers, $aliases)) {
+            $hasHeader = $column === 'lokasi'
+                ? $this->hasExactMatchingHeader($headers, $aliases)
+                : $this->hasMatchingHeader($headers, $aliases);
+
+            if (! $hasHeader) {
                 $missing[] = $column;
             }
         }
@@ -59,10 +63,10 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
         $grouped = $rows->groupBy(function ($item) {
             $rawPg = $this->getValue($item, ['pg', 'PG', 'pabrik_gula']);
-            $rawLokasi = $this->getValue($item, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok']);
+            $rawLokasi = $this->getValue($item, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok', 'location', 'location_name', 'location_block', 'nama_lokasi']);
 
             $cleanPg = $this->normalizePg($rawPg);
-            $cleanLokasi = trim(preg_replace('/^lokasi\s*/i', '', $rawLokasi));
+            $cleanLokasi = trim(preg_replace('/^(?:lokasi|location)\s*/i', '', $rawLokasi));
 
             return $cleanPg.'_'.$cleanLokasi;
         });
@@ -70,7 +74,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
         foreach ($grouped as $groupRows) {
             $firstRow = $groupRows->first();
             $groupPg = $this->normalizePg($this->getValue($firstRow, ['pg', 'PG', 'pabrik_gula']));
-            $groupLokasi = trim(preg_replace('/^lokasi\s*/i', '', $this->getValue($firstRow, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok'])));
+            $groupLokasi = trim(preg_replace('/^(?:lokasi|location)\s*/i', '', $this->getValue($firstRow, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok', 'location', 'location_name', 'location_block', 'nama_lokasi'])));
             $existingRows = $this->normalizeExistingPgValues($groupPg, $groupLokasi);
             $existingByDate = $existingRows->keyBy(fn (DailyWaterBalance $record) => (string) $record->tanggal);
             $statusByDate = $existingByDate->map(fn (DailyWaterBalance $record) => $record->status_lokasi);
@@ -86,7 +90,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
             foreach ($sortedRows as $row) {
                 $tanggal = $this->transformDate($this->getValue($row, ['tanggal', 'Tanggal', 'date', 'tgl']));
                 $rawPg = $this->getValue($row, ['pg', 'PG', 'pabrik_gula']);
-                $rawLokasi = $this->getValue($row, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok']);
+                $rawLokasi = $this->getValue($row, ['lokasi', 'Lokasi', 'lokasi_blok', 'blok', 'location', 'location_name', 'location_block', 'nama_lokasi']);
 
                 if (! $tanggal || ! $rawPg || ! $rawLokasi) {
                     $this->skipped++;
@@ -96,9 +100,9 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
                 $pg = $this->normalizePg($rawPg);
                 $wilayah = $this->nullableString($this->getExactValue($row, ['wilayah', 'region', 'area'])) ?? '';
-                $lokasi = trim(preg_replace('/^lokasi\s*/i', '', $rawLokasi));
+                $lokasi = trim(preg_replace('/^(?:lokasi|location)\s*/i', '', $rawLokasi));
                 $statusLokasi = $this->nullableString($this->getExactValue($row, [
-                    'status_lokasi', 'status lokasi', 'location_status', 'crop_status',
+                    'status_lokasi', 'status lokasi', 'location_status', 'status_location', 'status location', 'crop_status',
                 ]));
 
                 if ($pg === '' || $lokasi === '') {
@@ -335,12 +339,12 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
     private function updateExistingRows(Collection $rows, array $headers): void
     {
-        $locationAliases = ['lokasi', 'lokasi_blok', 'blok'];
+        $locationAliases = ['lokasi', 'lokasi_blok', 'blok', 'location', 'location_name', 'location_block', 'nama_lokasi'];
         $pgAliases = ['pg', 'pabrik_gula'];
         $dateAliases = ['tanggal', 'date', 'tgl'];
         $fieldAliases = [
             'wilayah' => ['wilayah', 'region', 'area'],
-            'status_lokasi' => ['status_lokasi', 'location_status', 'crop_status'],
+            'status_lokasi' => ['status_lokasi', 'location_status', 'status_location', 'crop_status'],
             'rainfall_mm' => ['rainfall_mm', 'rainfall', 'curah_hujan', 'hujan_mm', 'hujan', 'rf_mm', 'rf'],
             'luas_siram_rencana_ha' => [
                 'luas_siram_rencana_netto_ha', 'luas_siram_rencana_ha', 'luas_siram_rencana',
@@ -371,7 +375,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
 
         if (! $this->hasExactMatchingHeader($headers, $locationAliases) || $matchedUpdateFields === []) {
             throw new \InvalidArgumentException(
-                'Partial upload requires a Lokasi column and at least one supported database field to update.'
+                'Partial upload requires a Lokasi/Location column and at least one supported database field to update.'
             );
         }
 
@@ -390,7 +394,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
                 continue;
             }
 
-            $lokasi = trim(preg_replace('/^lokasi\s*/i', '', $rawLokasi));
+            $lokasi = trim(preg_replace('/^(?:lokasi|location)\s*/i', '', $rawLokasi));
             if ($lokasi === '') {
                 $this->skipped++;
 
