@@ -72,11 +72,11 @@ class WaterBalanceController extends Controller
         }
 
         if ($request->filled('status_harian')) {
-            $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
+            $query->whereRaw("LOWER(COALESCE(status_harian, '')) = ?", [strtolower(trim((string) $request->query('status_harian')))]);
         }
 
         if ($request->filled('status_lokasi')) {
-            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
+            $query->whereRaw("LOWER(COALESCE(status_lokasi, '')) = ?", [strtolower(trim((string) $request->query('status_lokasi')))]);
         }
 
         $summary = $query
@@ -110,11 +110,11 @@ class WaterBalanceController extends Controller
         $query = DailyWaterBalance::query();
 
         if ($request->filled('status_harian')) {
-            $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
+            $query->whereRaw("LOWER(COALESCE(status_harian, '')) = ?", [strtolower(trim((string) $request->query('status_harian')))]);
         }
 
         if ($request->filled('status_lokasi')) {
-            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
+            $query->whereRaw("LOWER(COALESCE(status_lokasi, '')) = ?", [strtolower(trim((string) $request->query('status_lokasi')))]);
         }
 
         $latestAreaDates = (clone $query)
@@ -261,11 +261,11 @@ class WaterBalanceController extends Controller
         }
 
         if (! empty($validated['status_harian'])) {
-            $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $validated['status_harian']))]);
+            $query->whereRaw("LOWER(COALESCE(status_harian, '')) = ?", [strtolower(trim((string) $validated['status_harian']))]);
         }
 
         if (! empty($validated['status_lokasi'])) {
-            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $validated['status_lokasi']))]);
+            $query->whereRaw("LOWER(COALESCE(status_lokasi, '')) = ?", [strtolower(trim((string) $validated['status_lokasi']))]);
         }
 
         $records = $query->get();
@@ -381,11 +381,11 @@ class WaterBalanceController extends Controller
         }
 
         if ($request->filled('status_harian')) {
-            $query->whereRaw('LOWER(COALESCE(status_harian, "")) = ?', [strtolower(trim((string) $request->query('status_harian')))]);
+            $query->whereRaw("LOWER(COALESCE(status_harian, '')) = ?", [strtolower(trim((string) $request->query('status_harian')))]);
         }
 
         if ($request->filled('status_lokasi')) {
-            $query->whereRaw('LOWER(COALESCE(status_lokasi, "")) = ?', [strtolower(trim((string) $request->query('status_lokasi')))]);
+            $query->whereRaw("LOWER(COALESCE(status_lokasi, '')) = ?", [strtolower(trim((string) $request->query('status_lokasi')))]);
         }
 
         // Ambil seluruh data tanggal untuk mendeteksi rentang bulan secara menyeluruh (termasuk Mei)
