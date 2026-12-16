@@ -268,14 +268,6 @@ function renderLineChart(rows) {
     const dataWB = rows.map(r => parseFloat(r.water_balance_mm));
     const dataRainfall = rows.map(r => parseFloat(r.rainfall_mm) || 0);
     const dataIrrigation = rows.map(r => parseFloat(r.irigasi_mm) || 0);
-    const dailyStatuses = rows.map(r => r.status_harian || '');
-
-    const pointColors = dataWB.map(val => {
-        if (val >= 105.0) return '#22c55e';
-        if (val >= 80.0) return '#3b82f6';
-        if (val > 54.0) return '#eab308';
-        return '#ef4444';
-    });
 
     const lineFC = Array(rows.length).fill(105);
     const lineMAD = Array(rows.length).fill(80);
@@ -290,31 +282,6 @@ function renderLineChart(rows) {
     gradientWater.addColorStop(0, 'rgba(167, 139, 250, 0.35)');
     gradientWater.addColorStop(0.5, 'rgba(139, 92, 246, 0.16)');
     gradientWater.addColorStop(1, 'rgba(76, 29, 149, 0.02)');
-
-    const statusLabelPlugin = {
-        id: 'dailyStatusLabels',
-        afterDatasetsDraw(chart) {
-            const meta = chart.getDatasetMeta(2);
-            const points = meta?.data || [];
-            const context = chart.ctx;
-
-            context.save();
-            context.font = '700 10px Plus Jakarta Sans';
-            context.textAlign = 'center';
-            context.textBaseline = 'bottom';
-
-            points.forEach((point, index) => {
-                const status = dailyStatuses[index];
-                if (!status) return;
-
-                context.fillStyle = status.toLowerCase() === 'bongkar' ? '#fde68a' : '#fda4af';
-                const displayStatus = status.toLowerCase() === 'bongkar' ? 'Dismantled' : status;
-                context.fillText(displayStatus, point.x, point.y - 10);
-            });
-
-            context.restore();
-        }
-    };
 
     waterBalanceChartInstance = new Chart(ctx, {
         type: 'line',
@@ -350,12 +317,9 @@ function renderLineChart(rows) {
                     borderWidth: 2.5,
                     fill: true,
                     tension: 0.45,
-                    pointRadius: 4.5,
-                    pointHoverRadius: 8,
-                    pointBackgroundColor: pointColors,
-                    pointBorderColor: pointColors,
-                    pointHoverBackgroundColor: pointColors,
-                    pointHoverBorderColor: '#ffffff',
+                    pointRadius: 0,
+                    pointHoverRadius: 0,
+                    pointHitRadius: 8,
                     order: 1
                 },
                 { label: 'FC (105)', data: lineFC, borderColor: '#22c55e', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0, fill: false },
@@ -373,18 +337,7 @@ function renderLineChart(rows) {
                     titleColor: '#f5f3ff',
                     bodyColor: '#e9e4f2',
                     borderColor: 'rgba(167, 139, 250, 0.28)',
-                    borderWidth: 1,
-                    callbacks: {
-                        afterBody(items) {
-                            const row = rows[items[0]?.dataIndex];
-                            if (!row?.status_harian) return [];
-
-                            return [
-                                `Status: ${row.status_harian.toLowerCase() === 'bongkar' ? 'Dismantled' : row.status_harian}`,
-                                row.status_keterangan ? `Note: ${row.status_keterangan}` : ''
-                            ].filter(Boolean);
-                        }
-                    }
+                    borderWidth: 1
                 }
             },
             scales: {
@@ -400,8 +353,7 @@ function renderLineChart(rows) {
                     grid: { color: 'rgba(167, 139, 250, 0.08)' }
                 }
             }
-        },
-        plugins: [statusLabelPlugin]
+        }
     });
 }
 
