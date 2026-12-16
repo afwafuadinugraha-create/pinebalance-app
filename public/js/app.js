@@ -279,9 +279,9 @@ function renderLineChart(rows) {
 
     const ctx = canvas.getContext('2d');
     const gradientWater = ctx.createLinearGradient(0, 0, 0, 350);
-    gradientWater.addColorStop(0, 'rgba(167, 139, 250, 0.35)');
-    gradientWater.addColorStop(0.5, 'rgba(139, 92, 246, 0.16)');
-    gradientWater.addColorStop(1, 'rgba(76, 29, 149, 0.02)');
+    gradientWater.addColorStop(0, 'rgba(55, 148, 255, 0.3)');
+    gradientWater.addColorStop(0.5, 'rgba(0, 120, 212, 0.14)');
+    gradientWater.addColorStop(1, 'rgba(0, 120, 212, 0.02)');
 
     waterBalanceChartInstance = new Chart(ctx, {
         type: 'line',
@@ -312,7 +312,7 @@ function renderLineChart(rows) {
                     type: 'line',
                     label: 'Water Balance (mm)',
                     data: dataWB,
-                    borderColor: '#a78bfa',
+                    borderColor: '#3794ff',
                     backgroundColor: gradientWater,
                     borderWidth: 2.5,
                     fill: true,
@@ -331,26 +331,26 @@ function renderLineChart(rows) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { display: true, position: 'top', labels: { color: '#d8d1e8' } },
+                legend: { display: true, position: 'top', labels: { color: '#cccccc' } },
                 tooltip: {
-                    backgroundColor: '#1b1726',
-                    titleColor: '#f5f3ff',
-                    bodyColor: '#e9e4f2',
-                    borderColor: 'rgba(167, 139, 250, 0.28)',
+                    backgroundColor: '#252526',
+                    titleColor: '#f3f3f3',
+                    bodyColor: '#cccccc',
+                    borderColor: '#3c3c3c',
                     borderWidth: 1
                 }
             },
             scales: {
                 y: {
-                    title: { display: true, text: 'Water Balance (mm)', color: '#c4b5fd' },
-                    ticks: { color: '#aaa2bb' },
-                    grid: { color: 'rgba(167, 139, 250, 0.12)' },
+                    title: { display: true, text: 'Water Balance (mm)', color: '#cccccc' },
+                    ticks: { color: '#9d9d9d' },
+                    grid: { color: 'rgba(204, 204, 204, 0.1)' },
                     min: 0,
                     max: 120
                 },
                 x: {
-                    ticks: { maxRotation: 45, minRotation: 45, color: '#aaa2bb' },
-                    grid: { color: 'rgba(167, 139, 250, 0.08)' }
+                    ticks: { maxRotation: 45, minRotation: 45, color: '#9d9d9d' },
+                    grid: { color: 'rgba(204, 204, 204, 0.06)' }
                 }
             }
         }
@@ -432,7 +432,7 @@ function renderRawDataTable(rows) {
             <td style="font-weight:700; color: #0f172a;">${parseFloat(r.water_balance_mm).toFixed(2)}</td>
             <td><span style="background:${badgeColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${r.status_zone}</span></td>
             <td><span style="background:${locationStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${locationStatus}</span></td>
-            <td><span style="background:${dailyStatus === '-' ? '#cbd5e1' : dailyStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${displayDailyStatus}</span>${r.status_keterangan ? `<br><small style="color:#64748b;">${r.status_keterangan}</small>` : ''}</td>
+            <td><span style="background:${dailyStatus === '-' ? '#3c3c3c' : dailyStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${displayDailyStatus}</span>${r.status_keterangan ? `<br><small style="color:#64748b;">${r.status_keterangan}</small>` : ''}</td>
         `;
         tbody.appendChild(tr);
     });
@@ -467,7 +467,7 @@ function renderPGSummaryTable(pg, status = '', locationStatus = '') {
                 const rowPG = item.pg ? formatMonthlyZonePg(item.pg) : `PG ${cleanPG}`;
 
                 const isCritical = parseInt(item.count_wp) > 0;
-                const rowStyle = index === 0 && isCritical ? 'background: #fef2f2;' : '';
+                const rowStyle = index === 0 && isCritical ? 'background: #3c1f1f;' : '';
 
                 const tr = document.createElement('tr');
                 tr.style = rowStyle;
@@ -761,17 +761,17 @@ function renderCompareBarChart(summaryList, cleanPG, isAllPG = false) {
             scales: {
                 x: {
                     stacked: true,
-                    ticks: { color: '#aaa2bb' },
-                    grid: { color: 'rgba(167, 139, 250, 0.08)' }
+                    ticks: { color: '#9d9d9d' },
+                    grid: { color: 'rgba(204, 204, 204, 0.06)' }
                 },
                 y: {
                     stacked: true,
-                    title: { display: true, text: 'Days', color: '#c4b5fd' },
-                    ticks: { color: '#aaa2bb' },
-                    grid: { color: 'rgba(167, 139, 250, 0.12)' }
+                    title: { display: true, text: 'Days', color: '#cccccc' },
+                    ticks: { color: '#9d9d9d' },
+                    grid: { color: 'rgba(204, 204, 204, 0.1)' }
                 }
             },
-            plugins: { legend: { display: true, position: 'top', labels: { color: '#d8d1e8' } } }
+            plugins: { legend: { display: true, position: 'top', labels: { color: '#cccccc' } } }
         }
     });
 }
@@ -802,7 +802,7 @@ function renderPGMonthlyIrrigationTable(pg, status = '', locationStatus = '') {
                         const dates = button.dataset.wateringDates.split('|');
                         details = document.createElement('div');
                         details.className = 'irrigation-interval-details';
-                        details.style.cssText = 'margin-top: 6px; color: #475569; font-size: 11px; line-height: 1.5;';
+                        details.style.cssText = 'margin-top: 6px; color: #9d9d9d; font-size: 11px; line-height: 1.5;';
 
                         for (let index = 1; index < dates.length; index++) {
                             const previousDate = new Date(`${dates[index - 1]}T00:00:00Z`);
@@ -847,7 +847,7 @@ function renderPGMonthlyIrrigationTable(pg, status = '', locationStatus = '') {
                     const count = monthlyData?.count || 0;
                     rowTotal += count;
                     const displayValue = count > 1
-                        ? `<button type="button" class="irrigation-frequency-button" aria-expanded="false" style="border: 0; padding: 4px 8px; border-radius: 6px; background: #eff6ff; color: #0284c7; cursor: pointer; font: inherit; font-weight: 700;" data-watering-dates="${(monthlyData.dates || []).join('|')}">${count} Times</button>`
+                        ? `<button type="button" class="irrigation-frequency-button" aria-expanded="false" style="border: 0; padding: 4px 8px; border-radius: 2px; background: #04395e; color: #4daafc; cursor: pointer; font: inherit; font-weight: 700;" data-watering-dates="${(monthlyData.dates || []).join('|')}">${count} Times</button>`
                         : count === 1
                             ? '1 Time'
                         : !hasData || monthlyData.bongkar ? '-' : '0 Times';
