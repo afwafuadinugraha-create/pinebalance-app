@@ -164,7 +164,7 @@ class WaterBalanceImport implements ToCollection, WithHeadingRow
                     $irigasiEfektif = $irigasi;
                 }
 
-                $currentWB = $previousWB + $rainfall - $evapotranspirasi;
+                $currentWB = $previousWB + $rainfall + $irigasiEfektif - $evapotranspirasi;
 
                 if ($currentWB > 105.00) {
                     $currentWB = 105.00;
