@@ -287,9 +287,9 @@ function renderLineChart(rows) {
 
     const ctx = canvas.getContext('2d');
     const gradientWater = ctx.createLinearGradient(0, 0, 0, 350);
-    gradientWater.addColorStop(0, 'rgba(2, 132, 199, 0.35)');
-    gradientWater.addColorStop(0.5, 'rgba(56, 189, 248, 0.15)');
-    gradientWater.addColorStop(1, 'rgba(224, 242, 254, 0.02)');
+    gradientWater.addColorStop(0, 'rgba(167, 139, 250, 0.35)');
+    gradientWater.addColorStop(0.5, 'rgba(139, 92, 246, 0.16)');
+    gradientWater.addColorStop(1, 'rgba(76, 29, 149, 0.02)');
 
     const statusLabelPlugin = {
         id: 'dailyStatusLabels',
@@ -307,7 +307,7 @@ function renderLineChart(rows) {
                 const status = dailyStatuses[index];
                 if (!status) return;
 
-                context.fillStyle = status.toLowerCase() === 'bongkar' ? '#b45309' : '#be123c';
+                context.fillStyle = status.toLowerCase() === 'bongkar' ? '#fde68a' : '#fda4af';
                 const displayStatus = status.toLowerCase() === 'bongkar' ? 'Dismantled' : status;
                 context.fillText(displayStatus, point.x, point.y - 10);
             });
@@ -345,7 +345,7 @@ function renderLineChart(rows) {
                     type: 'line',
                     label: 'Water Balance (mm)',
                     data: dataWB,
-                    borderColor: '#0284c7',
+                    borderColor: '#a78bfa',
                     backgroundColor: gradientWater,
                     borderWidth: 2.5,
                     fill: true,
@@ -367,8 +367,13 @@ function renderLineChart(rows) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { display: true, position: 'top' },
+                legend: { display: true, position: 'top', labels: { color: '#d8d1e8' } },
                 tooltip: {
+                    backgroundColor: '#1b1726',
+                    titleColor: '#f5f3ff',
+                    bodyColor: '#e9e4f2',
+                    borderColor: 'rgba(167, 139, 250, 0.28)',
+                    borderWidth: 1,
                     callbacks: {
                         afterBody(items) {
                             const row = rows[items[0]?.dataIndex];
@@ -383,8 +388,17 @@ function renderLineChart(rows) {
                 }
             },
             scales: {
-                y: { title: { display: true, text: 'Water Balance (mm)' }, min: 0, max: 120 },
-                x: { ticks: { maxRotation: 45, minRotation: 45 } }
+                y: {
+                    title: { display: true, text: 'Water Balance (mm)', color: '#c4b5fd' },
+                    ticks: { color: '#aaa2bb' },
+                    grid: { color: 'rgba(167, 139, 250, 0.12)' },
+                    min: 0,
+                    max: 120
+                },
+                x: {
+                    ticks: { maxRotation: 45, minRotation: 45, color: '#aaa2bb' },
+                    grid: { color: 'rgba(167, 139, 250, 0.08)' }
+                }
             }
         },
         plugins: [statusLabelPlugin]
@@ -793,10 +807,19 @@ function renderCompareBarChart(summaryList, cleanPG, isAllPG = false) {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                x: { stacked: true },
-                y: { stacked: true, title: { display: true, text: 'Days' } }
+                x: {
+                    stacked: true,
+                    ticks: { color: '#aaa2bb' },
+                    grid: { color: 'rgba(167, 139, 250, 0.08)' }
+                },
+                y: {
+                    stacked: true,
+                    title: { display: true, text: 'Days', color: '#c4b5fd' },
+                    ticks: { color: '#aaa2bb' },
+                    grid: { color: 'rgba(167, 139, 250, 0.12)' }
+                }
             },
-            plugins: { legend: { display: true, position: 'top' } }
+            plugins: { legend: { display: true, position: 'top', labels: { color: '#d8d1e8' } } }
         }
     });
 }
