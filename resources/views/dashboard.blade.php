@@ -440,26 +440,26 @@
         }
 
         :root {
-            --bg-main: #071a2d;
-            --sidebar-bg: rgba(5, 23, 39, 0.96);
-            --card-bg: rgba(18, 45, 70, 0.82);
-            --text-primary: #edf5ff;
-            --text-muted: #a4b8ce;
-            --border-color: rgba(143, 185, 218, 0.18);
-            --accent-blue: #73c7ff;
-            --accent-green: #8bd4ae;
-            --accent-gold: #f0c879;
-            --accent-red: #ff8291;
-            --shadow-card: 0 18px 40px rgba(0, 8, 24, 0.24);
+            --bg-main: #04110a;
+            --sidebar-bg: rgba(3, 17, 9, 0.97);
+            --card-bg: rgba(6, 27, 14, 0.88);
+            --text-primary: #edfff1;
+            --text-muted: #9cbea5;
+            --border-color: rgba(112, 204, 129, 0.17);
+            --accent-blue: #73db8a;
+            --accent-green: #71d889;
+            --accent-gold: #c1d979;
+            --accent-red: #f27872;
+            --shadow-card: 0 18px 42px rgba(0, 8, 3, 0.32);
             color-scheme: dark;
         }
 
         body {
             color: var(--text-primary) !important;
             background:
-                radial-gradient(ellipse at 12% 12%, rgba(12, 139, 179, 0.22), transparent 34%),
-                radial-gradient(ellipse at 88% 8%, rgba(78, 91, 190, 0.26), transparent 38%),
-                linear-gradient(125deg, #062238 0%, #0b2440 48%, #1c2147 100%) !important;
+                radial-gradient(ellipse at 16% 12%, rgba(35, 155, 75, 0.24), transparent 34%),
+                radial-gradient(ellipse at 86% 16%, rgba(21, 105, 47, 0.23), transparent 38%),
+                linear-gradient(125deg, #020b06 0%, #04170b 48%, #071b0d 100%) !important;
         }
 
         body,
@@ -468,58 +468,58 @@
         }
 
         .sidebar {
-            background: linear-gradient(180deg, rgba(4, 25, 42, 0.98), rgba(5, 22, 38, 0.98)) !important;
-            border-right-color: rgba(132, 180, 214, 0.18) !important;
-            box-shadow: 8px 0 28px rgba(0, 8, 24, 0.2);
+            background: linear-gradient(180deg, rgba(3, 20, 10, 0.98), rgba(3, 16, 8, 0.98)) !important;
+            border-right-color: rgba(112, 204, 129, 0.16) !important;
+            box-shadow: 8px 0 28px rgba(0, 8, 3, 0.28);
         }
 
-        .sidebar .brand-text p { color: #91d6ff !important; }
+        .sidebar .brand-text p { color: #85e59a !important; }
         .sidebar .nav-item {
-            color: #d7e5f4 !important;
+            color: #d7e8da !important;
             background: transparent;
             border-color: transparent;
             border-radius: 9px;
         }
-        .sidebar .nav-item:hover { background: rgba(126, 186, 226, 0.12) !important; }
+        .sidebar .nav-item:hover { background: rgba(112, 204, 129, 0.1) !important; }
         .sidebar .nav-item.active {
-            background: linear-gradient(100deg, rgba(35, 101, 145, 0.58), rgba(48, 82, 139, 0.42)) !important;
-            box-shadow: inset 3px 0 #77d2ff;
+            background: linear-gradient(100deg, rgba(20, 78, 37, 0.72), rgba(14, 52, 26, 0.7)) !important;
+            box-shadow: inset 3px 0 #70e287;
         }
         .sidebar-toggle {
-            background: linear-gradient(135deg, #60c6f4, #718de5) !important;
-            box-shadow: 0 8px 22px rgba(60, 161, 220, 0.3);
+            background: linear-gradient(135deg, #37a856, #70d77f) !important;
+            box-shadow: 0 8px 22px rgba(55, 168, 86, 0.28);
         }
-        .sidebar-toggle:hover { background: linear-gradient(135deg, #7bd5ff, #829df2) !important; }
+        .sidebar-toggle:hover { background: linear-gradient(135deg, #4fbe67, #87e493) !important; }
         .sidebar .filter-card {
-            background: rgba(12, 37, 59, 0.82) !important;
-            border-color: rgba(143, 185, 218, 0.2) !important;
+            background: rgba(6, 29, 14, 0.86) !important;
+            border-color: rgba(112, 204, 129, 0.18) !important;
             border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(0, 8, 24, 0.16);
+            box-shadow: 0 12px 28px rgba(0, 8, 3, 0.22);
         }
-        .sidebar .filter-header { color: #91d6ff !important; }
+        .sidebar .filter-header { color: #85e59a !important; }
         .sidebar .filter-group select,
         .monthly-zone-controls select,
         .chart-filter-field input,
         .chart-filter-field select {
-            color: #edf5ff !important;
-            background: rgba(5, 22, 38, 0.8) !important;
-            border-color: rgba(143, 185, 218, 0.24) !important;
+            color: #edfff1 !important;
+            background: rgba(3, 18, 8, 0.82) !important;
+            border-color: rgba(112, 204, 129, 0.22) !important;
             border-radius: 9px !important;
         }
         .sidebar .filter-group select option,
         .monthly-zone-controls select option,
-        .chart-filter-field select option { background: #0c2741; color: #edf5ff; }
+        .chart-filter-field select option { background: #092012; color: #edfff1; }
 
         .main-wrapper {
-            background: rgba(6, 20, 37, 0.2);
-            border: 1px solid rgba(143, 185, 218, 0.08);
+            background: rgba(2, 12, 5, 0.18);
+            border: 1px solid rgba(112, 204, 129, 0.08);
             box-shadow: none;
             border-radius: 18px !important;
         }
         .top-bar,
         .card {
-            background: linear-gradient(135deg, rgba(20, 55, 81, 0.86), rgba(30, 43, 82, 0.88)) !important;
-            border-color: rgba(143, 185, 218, 0.2) !important;
+            background: linear-gradient(135deg, rgba(7, 31, 15, 0.94), rgba(7, 25, 13, 0.94)) !important;
+            border-color: rgba(112, 204, 129, 0.18) !important;
             box-shadow: var(--shadow-card) !important;
             backdrop-filter: blur(14px);
             border-radius: 16px !important;
@@ -527,29 +527,29 @@
         .main-wrapper h1,
         .main-wrapper h2,
         .main-wrapper h3,
-        .main-wrapper [style*="color: #0f172a"] { color: #edf5ff !important; }
-        .main-wrapper [style*="color: #0284c7"] { color: #91d6ff !important; }
+        .main-wrapper [style*="color: #0f172a"] { color: #edfff1 !important; }
+        .main-wrapper [style*="color: #0284c7"] { color: #85e59a !important; }
         .main-wrapper [style*="color: #475569"],
-        .main-wrapper [style*="color: #64748b"] { color: #a4b8ce !important; }
+        .main-wrapper [style*="color: #64748b"] { color: #9cbea5 !important; }
         .badge-status-file,
         .upload-status-text {
-            color: #c9d9ea;
-            background: rgba(7, 24, 42, 0.65);
-            border-color: rgba(143, 185, 218, 0.18);
+            color: #c6dfca;
+            background: rgba(3, 17, 8, 0.7);
+            border-color: rgba(112, 204, 129, 0.17);
             border-radius: 10px;
         }
         .upload-button,
         #exportDataBtn {
-            color: #10243b !important;
-            background: #f2f7fc !important;
-            box-shadow: 0 6px 18px rgba(1, 13, 30, 0.2);
+            color: #06200d !important;
+            background: linear-gradient(135deg, #53bd69, #79dc82) !important;
+            box-shadow: 0 6px 18px rgba(43, 150, 66, 0.25);
             border-radius: 10px !important;
         }
         .upload-button:hover,
         #exportDataBtn:hover {
-            color: #10243b !important;
-            background: #dceaf7 !important;
-            box-shadow: 0 8px 22px rgba(1, 13, 30, 0.28);
+            color: #04190a !important;
+            background: linear-gradient(135deg, #70d580, #93e69b) !important;
+            box-shadow: 0 8px 22px rgba(43, 150, 66, 0.34);
         }
 
         .kpi-card,
@@ -557,8 +557,8 @@
         .kpi-green,
         .kpi-gold,
         .kpi-red {
-            background: linear-gradient(145deg, rgba(30, 66, 94, 0.72), rgba(32, 45, 78, 0.78)) !important;
-            border-color: rgba(143, 185, 218, 0.18) !important;
+            background: linear-gradient(145deg, rgba(10, 42, 20, 0.9), rgba(8, 30, 15, 0.92)) !important;
+            border-color: rgba(112, 204, 129, 0.16) !important;
             border-radius: 14px !important;
         }
         .kpi-blue .kpi-icon-box,
@@ -566,29 +566,33 @@
         .kpi-gold .kpi-icon-box,
         .kpi-red .kpi-icon-box,
         .icon-circle-blue {
-            color: #b7e9ff !important;
-            background: rgba(67, 144, 191, 0.24) !important;
+            color: #9af0a9 !important;
+            background: rgba(54, 153, 74, 0.18) !important;
         }
         .kpi-value,
-        .legend-stat-item .value { color: #f2f7ff !important; }
+        .legend-stat-item .value { color: #edfff1 !important; }
 
         .chart-filter-bar,
         .monthly-zone-table .zone-track {
-            background: rgba(5, 22, 38, 0.62) !important;
-            border-color: rgba(143, 185, 218, 0.18) !important;
+            background: rgba(3, 16, 7, 0.62) !important;
+            border-color: rgba(112, 204, 129, 0.16) !important;
         }
         .chart-filter-bar { border-radius: 12px; }
+        .irrigation-frequency-button {
+            color: #9af0a9 !important;
+            background: rgba(54, 153, 74, 0.18) !important;
+        }
         .legend-stat-item,
         .wilayah-alert-item,
         .wilayah-alert-item.warning {
-            background: rgba(13, 39, 63, 0.76) !important;
-            border-color: rgba(143, 185, 218, 0.2) !important;
+            background: rgba(7, 29, 14, 0.86) !important;
+            border-color: rgba(112, 204, 129, 0.16) !important;
             border-radius: 12px !important;
         }
         .legend-stat-item .title,
-        .wilayah-alert-content strong { color: #edf5ff !important; }
+        .wilayah-alert-content strong { color: #edfff1 !important; }
         .legend-stat-item .percentage,
-        .wilayah-alert-content span { color: #a4b8ce !important; }
+        .wilayah-alert-content span { color: #9cbea5 !important; }
         .alert-count-badge { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
         .alert-count-safe { background: rgba(34, 197, 94, 0.14); color: #86efac; }
         .wilayah-alert-icon { background: rgba(239, 68, 68, 0.16); }
@@ -597,33 +601,33 @@
         .warning .wilayah-alert-action { background: rgba(234, 179, 8, 0.16); }
 
         table th {
-            color: #c8d8e9 !important;
-            background: rgba(5, 22, 38, 0.74) !important;
-            border-bottom-color: rgba(143, 185, 218, 0.18) !important;
+            color: #c6dfca !important;
+            background: rgba(3, 16, 7, 0.76) !important;
+            border-bottom-color: rgba(112, 204, 129, 0.16) !important;
         }
-        table td { border-bottom-color: rgba(143, 185, 218, 0.1) !important; }
+        table td { border-bottom-color: rgba(112, 204, 129, 0.1) !important; }
         tbody tr:hover,
         .monthly-zone-table tbody tr:hover,
-        .monthly-zone-details-table tbody tr:hover { background: rgba(104, 173, 220, 0.1) !important; }
+        .monthly-zone-details-table tbody tr:hover { background: rgba(112, 204, 129, 0.08) !important; }
         .monthly-zone-table tr.all-pg-row,
-        .monthly-zone-table tr.all-pg-row:hover { background: rgba(52, 124, 170, 0.2) !important; }
+        .monthly-zone-table tr.all-pg-row:hover { background: rgba(34, 111, 48, 0.2) !important; }
         .monthly-zone-table .zone-count,
-        .monthly-zone-chart-meta { color: #a4b8ce !important; }
+        .monthly-zone-chart-meta { color: #9cbea5 !important; }
         .monthly-zone-meta-badge,
-        .monthly-zone-controls label { color: #c8d8e9 !important; }
+        .monthly-zone-controls label { color: #c6dfca !important; }
         .monthly-zone-table .zone-critical .zone-value { color: #fca5a5 !important; }
         .monthly-zone-table .zone-drying .zone-value { color: #fde68a !important; }
-        .monthly-zone-table .zone-safe .zone-value { color: #91d6ff !important; }
+        .monthly-zone-table .zone-safe .zone-value { color: #85e59a !important; }
         .monthly-zone-table .zone-full .zone-value { color: #86efac !important; }
         .monthly-zone-table .zone-drilldown-button:hover,
         .monthly-zone-table .zone-drilldown-button:focus-visible,
         .monthly-zone-table .zone-drilldown-button[aria-pressed="true"] {
-            background: rgba(87, 155, 204, 0.18) !important;
-            outline-color: #73c7ff !important;
+            background: rgba(112, 204, 129, 0.16) !important;
+            outline-color: #73db8a !important;
         }
-        .empty-state-box i { color: #829ab4 !important; }
-        .toast { background: rgba(12, 33, 54, 0.98); border-left-color: #73c7ff; }
-        ::selection { color: #ffffff; background: rgba(78, 159, 214, 0.55); }
+        .empty-state-box i { color: #66836d !important; }
+        .toast { background: rgba(6, 24, 11, 0.98); border-left-color: #73db8a; }
+        ::selection { color: #ffffff; background: rgba(55, 146, 72, 0.55); }
     </style>
 </head>
 <body>

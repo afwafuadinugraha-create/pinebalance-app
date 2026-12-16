@@ -279,9 +279,9 @@ function renderLineChart(rows) {
 
     const ctx = canvas.getContext('2d');
     const gradientWater = ctx.createLinearGradient(0, 0, 0, 350);
-    gradientWater.addColorStop(0, 'rgba(196, 226, 250, 0.24)');
-    gradientWater.addColorStop(0.5, 'rgba(91, 165, 216, 0.13)');
-    gradientWater.addColorStop(1, 'rgba(30, 79, 120, 0.02)');
+    gradientWater.addColorStop(0, 'rgba(119, 235, 143, 0.24)');
+    gradientWater.addColorStop(0.5, 'rgba(62, 166, 82, 0.13)');
+    gradientWater.addColorStop(1, 'rgba(25, 82, 35, 0.02)');
 
     waterBalanceChartInstance = new Chart(ctx, {
         type: 'line',
@@ -292,8 +292,8 @@ function renderLineChart(rows) {
                     type: 'bar',
                     label: 'Rainfall (mm)',
                     data: dataRainfall,
-                    backgroundColor: '#38bdf8',
-                    borderColor: '#0369a1',
+                    backgroundColor: 'rgba(76, 195, 106, 0.72)',
+                    borderColor: '#3eaa5b',
                     borderWidth: 1,
                     maxBarThickness: 14,
                     order: 3
@@ -312,7 +312,7 @@ function renderLineChart(rows) {
                     type: 'line',
                     label: 'Water Balance (mm)',
                     data: dataWB,
-                    borderColor: '#f1f7ff',
+                    borderColor: '#a2f5af',
                     backgroundColor: gradientWater,
                     borderWidth: 2.5,
                     fill: true,
@@ -331,26 +331,26 @@ function renderLineChart(rows) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { display: true, position: 'top', labels: { color: '#e3eef9' } },
+                legend: { display: true, position: 'top', labels: { color: '#d7e8da' } },
                 tooltip: {
-                    backgroundColor: '#0c2139',
-                    titleColor: '#f2f7ff',
-                    bodyColor: '#c4d5e8',
-                    borderColor: 'rgba(143, 185, 218, 0.24)',
+                    backgroundColor: '#06180b',
+                    titleColor: '#edfff1',
+                    bodyColor: '#c6dfca',
+                    borderColor: 'rgba(112, 204, 129, 0.24)',
                     borderWidth: 1
                 }
             },
             scales: {
                 y: {
-                    title: { display: true, text: 'Water Balance (mm)', color: '#d8e8f7' },
-                    ticks: { color: '#a4b8ce' },
-                    grid: { color: 'rgba(143, 185, 218, 0.13)' },
+                    title: { display: true, text: 'Water Balance (mm)', color: '#d7e8da' },
+                    ticks: { color: '#9cbea5' },
+                    grid: { color: 'rgba(112, 204, 129, 0.13)' },
                     min: 0,
                     max: 120
                 },
                 x: {
-                    ticks: { maxRotation: 45, minRotation: 45, color: '#a4b8ce' },
-                    grid: { color: 'rgba(143, 185, 218, 0.08)' }
+                    ticks: { maxRotation: 45, minRotation: 45, color: '#9cbea5' },
+                    grid: { color: 'rgba(112, 204, 129, 0.08)' }
                 }
             }
         }
@@ -421,7 +421,7 @@ function renderRawDataTable(rows) {
         const displayDailyStatus = dailyStatus.toLowerCase() === 'bongkar' ? 'Dismantled' : dailyStatus;
         const dailyStatusColor = dailyStatus.toLowerCase() === 'bongkar' ? '#b45309' : '#be123c';
         const locationStatus = r.status_lokasi || '-';
-        const locationStatusColor = locationStatus === '-' ? '#94a3b8' : '#0369a1';
+        const locationStatusColor = locationStatus === '-' ? '#647b69' : '#27733f';
         tr.innerHTML = `
             <td>${formatDateCustom(r.tanggal)}</td>
             <td>${r.wilayah || '-'}</td>
@@ -432,7 +432,7 @@ function renderRawDataTable(rows) {
             <td style="font-weight:700; color: #0f172a;">${parseFloat(r.water_balance_mm).toFixed(2)}</td>
             <td><span style="background:${badgeColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${r.status_zone}</span></td>
             <td><span style="background:${locationStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${locationStatus}</span></td>
-            <td><span style="background:${dailyStatus === '-' ? '#29445d' : dailyStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${displayDailyStatus}</span>${r.status_keterangan ? `<br><small style="color:#64748b;">${r.status_keterangan}</small>` : ''}</td>
+            <td><span style="background:${dailyStatus === '-' ? '#24432a' : dailyStatusColor}; color:#fff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight:700;">${displayDailyStatus}</span>${r.status_keterangan ? `<br><small style="color:#64748b;">${r.status_keterangan}</small>` : ''}</td>
         `;
         tbody.appendChild(tr);
     });
@@ -761,17 +761,17 @@ function renderCompareBarChart(summaryList, cleanPG, isAllPG = false) {
             scales: {
                 x: {
                     stacked: true,
-                    ticks: { color: '#a4b8ce' },
-                    grid: { color: 'rgba(143, 185, 218, 0.08)' }
+                    ticks: { color: '#9cbea5' },
+                    grid: { color: 'rgba(112, 204, 129, 0.08)' }
                 },
                 y: {
                     stacked: true,
-                    title: { display: true, text: 'Days', color: '#d8e8f7' },
-                    ticks: { color: '#a4b8ce' },
-                    grid: { color: 'rgba(143, 185, 218, 0.13)' }
+                    title: { display: true, text: 'Days', color: '#d7e8da' },
+                    ticks: { color: '#9cbea5' },
+                    grid: { color: 'rgba(112, 204, 129, 0.13)' }
                 }
             },
-            plugins: { legend: { display: true, position: 'top', labels: { color: '#e3eef9' } } }
+            plugins: { legend: { display: true, position: 'top', labels: { color: '#d7e8da' } } }
         }
     });
 }
